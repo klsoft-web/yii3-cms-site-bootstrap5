@@ -1,0 +1,17 @@
+.navbar-bg {
+    background-color: #424450;
+}
+
+.navbar-brand img {
+    max-height: 30px;
+}
+
+a,
+.page-link {
+    color: #0B4EE4;
+}
+
+.active > .page-link {
+    background-color: #0B4EE4;
+    border-color: #0B4EE4;
+}
