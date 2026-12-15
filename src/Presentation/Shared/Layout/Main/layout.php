@@ -47,51 +47,54 @@ $this->beginPage()
 
 <body class="d-flex flex-column h-100">
     <?php $this->beginBody() ?>
-
-    <header>
-        <nav class="navbar navbar-expand-md navbar-dark navbar-bg mb-4">
-            <div class="container">
-                <button
-                    class="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#navbarCollapse"
-                    aria-controls="navbarCollapse"
-                    aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarCollapse">
-                    <ul class="navbar-nav me-auto">
-                        <?php
-                        /** @var array<string, mixed> $navItem */
-                        foreach ($siteManager->getTopNavItems() as $navItem) {
-                            $url = $navItem['nav_item_type'] === NavItemType::Slug ? '/' . ((string) $navItem['value']) : ((string) $navItem['value']);
-                            echo Html::li(Html::a((string) $navItem['name'], $url, ['class' => 'nav-link' . ($url === $currentRoute->getUri()?->getPath() ? ' active' : '')]))->attributes(['class' => 'nav-item']);
-                        }
-?>
-                    </ul>
+    <?php $topNavItems = $siteManager->getTopNavItems(); ?>
+    <?php if (count($topNavItems) > 0): ?>
+        <header>
+            <nav class="navbar navbar-expand-md navbar-dark navbar-bg mb-4">
+                <div class="container">
+                    <button
+                        class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarCollapse"
+                        aria-controls="navbarCollapse"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarCollapse">
+                        <ul class="navbar-nav me-auto">
+                            <?php
+                            /** @var array<string, mixed> $navItem */
+                            foreach ($topNavItems as $navItem) {
+                                $url = $navItem['nav_item_type'] === NavItemType::Slug ? '/' . ((string) $navItem['value']) : ((string) $navItem['value']);
+                                echo Html::li(Html::a((string) $navItem['name'], $url, ['class' => 'nav-link' . ($url === $currentRoute->getUri()?->getPath() ? ' active' : '')]))->attributes(['class' => 'nav-item']);
+                            }
+        ?>
+                        </ul>
+                    </div>
                 </div>
-            </div>
-        </nav>
-    </header>
+            </nav>
+        </header>
+    <?php endif; ?>
 
     <main class="container">
         <?= $content ?>
     </main>
 
-    <?php if (count($siteManager->getBottomNavs()) > 0): ?>
+    <?php $bottomNavs = $siteManager->getBottomNavs(); ?>
+    <?php if (count($bottomNavs) > 0): ?>
         <footer class="footer mt-auto py-3 bg-body-tertiary">
             <div class="container">
                 <div class="row">
                     <?php
                     /** @var array<string, array<string, mixed>> $navItems */
-                    foreach ($siteManager->getBottomNavs() as $navName => $navItems): ?>
+                    foreach ($bottomNavs as $navName => $navItems): ?>
                         <div class="col-auto mx-3">
                             <h5><?= (string) $navName ?></h5>
                             <ul class="list-unstyled text-small">
                                 <?php
-        foreach ($navItems as $navItem): ?>
+            foreach ($navItems as $navItem): ?>
                                     <li>
                                         <a class="link-secondary text-decoration-none"
                                             href="<?= $navItem['nav_item_type'] === NavItemType::Slug ? '/' . ((string) $navItem['value']) : ((string) $navItem['value']) ?>"><?= ((string) $navItem['name']) ?></a>
